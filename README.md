@@ -42,7 +42,7 @@ From a checkout, run `node packages/cli/dist/cli.js check --root .`.
 $ docdrift check --root fixtures/demo-repo
 [WARNING] env-drift .env.example — Env var "API_KEY" in .env.example is never used in source code
 
-1 finding(s): 0 error(s), 1 warning(s)
+1 finding(s): 0 error(s), 1 warning(s), 0 info(s)
 ```
 
 ### JSON output

@@ -35,3 +35,42 @@ describe('cli', () => {
     expect(report.summary.total).toBe(report.findings.length);
   });
 });
+
+describe('cli error paths', () => {
+  function run(args: string[]): { code: number; out: string; err: string } {
+    try {
+      const out = execFileSync(process.execPath, [cliPath, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+      return { code: 0, out, err: '' };
+    } catch (e: any) {
+      return { code: e.status ?? 1, out: e.stdout ?? '', err: e.stderr ?? '' };
+    }
+  }
+
+  it('exits 2 on nonexistent --root', () => {
+    const r = run(['check', '--root', '/nonexistent-dir-xyz']);
+    expect(r.code).toBe(2);
+    expect(r.err).toContain('root not found');
+  });
+
+  it('exits 2 on unknown flag', () => {
+    const r = run(['check', '--bogus']);
+    expect(r.code).toBe(2);
+    expect(r.err).toContain('unknown flag');
+  });
+
+  it('exits 2 on invalid --port', () => {
+    const r = run(['serve', '--port', 'abc']);
+    expect(r.code).toBe(2);
+    expect(r.err).toContain('invalid --port');
+  });
+
+  it('exits 2 on out-of-range --port', () => {
+    const r = run(['serve', '--port', '70000']);
+    expect(r.code).toBe(2);
+  });
+
+  it('exits 2 on missing --root value', () => {
+    const r = run(['check', '--root']);
+    expect(r.code).toBe(2);
+  });
+});

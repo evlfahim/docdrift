@@ -28,8 +28,9 @@ export function toHumanString(findings: Finding[]): string {
   }
   const errors = findings.filter((f) => f.severity === 'error').length;
   const warnings = findings.filter((f) => f.severity === 'warning').length;
+  const infos = findings.filter((f) => f.severity === 'info').length;
   lines.push('');
-  lines.push(`${findings.length} finding(s): ${errors} error(s), ${warnings} warning(s)`);
+  lines.push(`${findings.length} finding(s): ${errors} error(s), ${warnings} warning(s), ${infos} info(s)`);
   return lines.join('\n');
 }
 
