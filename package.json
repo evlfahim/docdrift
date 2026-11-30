@@ -1,0 +1,22 @@
+{
+  "name": "docdrift",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first docs drift checker: verifies README/docs claims against the actual code, CLI help, env vars and OpenAPI spec.",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @docdrift/core && npm run build -w @docdrift/cli && npm run build -w docdrift-vscode",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

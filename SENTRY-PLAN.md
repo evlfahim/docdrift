@@ -31,7 +31,7 @@ TypeScript/Node (zero-dependency core, vitest for tests), plain web dashboard op
 VS Code extension (TypeScript) that imports the shared engine package and renders findings in the Problems panel, gutter marks, hovers and quick fixes; core logic stays in a separate npm package so it can also be wrapped as a GitHub Action or web app
 
 ## Steps
-- [ ] 1. Scaffold npm workspace (packages/core, packages/cli, packages/vscode-extension) with TypeScript, vitest and a demo fixture repo
+- [x] 1. Scaffold npm workspace (packages/core, packages/cli, packages/vscode-extension) with TypeScript, vitest and a demo fixture repo
 - [ ] 2. Implement core parsers: Markdown fences, headings, links, env vars, package.json scripts, .env.example, source env usage
 - [ ] 3. Implement signature/docstring analyzer for JS/TS (and Python docstrings) comparing @param/@returns to actual signatures
 - [ ] 4. Implement CLI-help and OpenAPI checks with outputFile fixtures for locked-down CI
