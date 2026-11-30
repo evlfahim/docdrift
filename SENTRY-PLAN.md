@@ -41,4 +41,4 @@ VS Code extension (TypeScript) that imports the shared engine package and render
 - [x] 8. Build CLI (`docdrift check`) with human and JSON output and wire a GitHub Action
 - [x] 9. Add VS Code extension: Problems panel, gutter marks, hovers, quick fixes, reusing the core engine
 - [x] 10. Add optional local web dashboard (static HTML + JSON report) served by the CLI
-- [ ] 11. Write README with install, usage, config, plugin-wrapping notes and demo output
+- [x] 11. Write README with install, usage, config, plugin-wrapping notes and demo output
