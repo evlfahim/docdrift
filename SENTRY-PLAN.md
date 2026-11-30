@@ -42,3 +42,7 @@ VS Code extension (TypeScript) that imports the shared engine package and render
 - [x] 9. Add VS Code extension: Problems panel, gutter marks, hovers, quick fixes, reusing the core engine
 - [x] 10. Add optional local web dashboard (static HTML + JSON report) served by the CLI
 - [x] 11. Write README with install, usage, config, plugin-wrapping notes and demo output
+- [ ] 12. Error with exit 2 on nonexistent --root and on unknown flags/invalid --port
+- [ ] 13. Include infos count in the human summary line
+- [ ] 14. Add tests covering the new CLI error paths
+- [ ] 15. Verify README exit-code docs match actual behavior
