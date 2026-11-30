@@ -32,7 +32,7 @@ VS Code extension (TypeScript) that imports the shared engine package and render
 
 ## Steps
 - [x] 1. Scaffold npm workspace (packages/core, packages/cli, packages/vscode-extension) with TypeScript, vitest and a demo fixture repo
-- [ ] 2. Implement core parsers: Markdown fences, headings, links, env vars, package.json scripts, .env.example, source env usage
+- [x] 2. Implement core parsers: Markdown fences, headings, links, env vars, package.json scripts, .env.example, source env usage
 - [ ] 3. Implement signature/docstring analyzer for JS/TS (and Python docstrings) comparing @param/@returns to actual signatures
 - [ ] 4. Implement CLI-help and OpenAPI checks with outputFile fixtures for locked-down CI
 - [ ] 5. Implement structural i18n sync check comparing translated docs to source structure

@@ -17,3 +17,5 @@ export interface CheckResult {
 export function check(_options: CheckOptions): CheckResult {
   return { findings: [] };
 }
+
+export * from './parsers/index.js';
