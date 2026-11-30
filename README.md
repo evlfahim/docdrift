@@ -22,3 +22,32 @@ npm test
 ```sh
 node packages/cli/dist/cli.js
 ```
+
+## Configuration
+
+DocDrift reads `docdrift.config.json` from the repo root (all fields optional):
+
+```json
+{
+  "ignoreMarkers": ["docdrift-ignore"],
+  "ignoreRules": ["i18n-sync"],
+  "checks": ["cli-help", "openapi"],
+  "docs": ["README.md", "docs/guide.md"],
+  "cliHelpFile": "fixtures/cli-help.txt",
+  "openapiFile": "fixtures/openapi.json",
+  "i18n": { "source": "README.md", "translations": ["docs/guide.md"] }
+}
+```
+
+- `ignoreMarkers`: substrings that suppress findings on the line containing them (`docdrift-ignore` or `docdrift-ignore:<rule>`).
+- `ignoreRules`: rule names to skip entirely.
+- `checks`: restrict to a subset of rules (empty = all).
+- `docs`: explicit doc list (default: README.md + docs/**/*.md).
+
+## CLI
+
+```sh
+docdrift [--root <dir>] [--json]
+```
+
+Exit code is `1` when any error-severity finding exists, else `0`. `--json` emits a machine-readable report (`{ summary, findings }`).

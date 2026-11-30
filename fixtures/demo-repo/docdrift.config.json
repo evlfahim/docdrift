@@ -1,0 +1,4 @@
+{
+  "cliHelpFile": "fixtures/cli-help.txt",
+  "openapiFile": "fixtures/openapi.json"
+}
