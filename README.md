@@ -51,3 +51,34 @@ docdrift [--root <dir>] [--json]
 ```
 
 Exit code is `1` when any error-severity finding exists, else `0`. `--json` emits a machine-readable report (`{ summary, findings }`).
+
+## GitHub Action
+
+`action.yml` at the repo root provides a composite action:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: actions/setup-node@v4
+  with: { node-version: 20 }
+- run: npm ci && npm run build
+- uses: ./  # or your published action path
+  with:
+    root: .
+    json: 'false'
+```
+
+Or run the CLI directly in CI:
+
+```sh
+node packages/cli/dist/cli.js check --root . --json
+```
+
+Exit codes: `0` = no errors, `1` = errors found, `2` = usage/config error.
+
+## CLI
+
+```sh
+docdrift check [--root <dir>] [--json]
+docdrift --version
+docdrift --help
+```

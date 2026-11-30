@@ -1,0 +1,32 @@
+name: 'DocDrift'
+description: 'Local-first docs drift checker — verifies README/docs claims against the actual code, CLI help, env vars and OpenAPI spec.'
+author: 'DocDrift'
+inputs:
+  root:
+    description: 'Repository root to check (relative to the workspace).'
+    required: false
+    default: '.'
+  json:
+    description: 'Emit JSON report instead of human output.'
+    required: false
+    default: 'false'
+  args:
+    description: 'Extra arguments passed to the docdrift CLI (e.g. "--root docs").'
+    required: false
+    default: ''
+runs:
+  using: 'composite'
+  steps:
+    - name: Install dependencies
+      shell: bash
+      run: npm ci
+    - name: Build
+      shell: bash
+      run: npm run build
+    - name: Run DocDrift
+      shell: bash
+      run: |
+        ARGS="check --root '${{ inputs.root }}'"
+        if [ "${{ inputs.json }}" = "true" ]; then ARGS="$ARGS --json"; fi
+        if [ -n "${{ inputs.args }}" ]; then ARGS="$ARGS ${{ inputs.args }}"; fi
+        node packages/cli/dist/cli.js $ARGS

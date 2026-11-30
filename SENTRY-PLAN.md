@@ -38,7 +38,7 @@ VS Code extension (TypeScript) that imports the shared engine package and render
 - [x] 5. Implement structural i18n sync check comparing translated docs to source structure
 - [x] 6. Add ignore markers, config file (docdrift.config.json), JSON reporter and exit codes
 - [x] 7. Write vitest tests covering each check plus the demo fixture (clean and drifted)
-- [ ] 8. Build CLI (`docdrift check`) with human and JSON output and wire a GitHub Action
+- [x] 8. Build CLI (`docdrift check`) with human and JSON output and wire a GitHub Action
 - [ ] 9. Add VS Code extension: Problems panel, gutter marks, hovers, quick fixes, reusing the core engine
 - [ ] 10. Add optional local web dashboard (static HTML + JSON report) served by the CLI
 - [ ] 11. Write README with install, usage, config, plugin-wrapping notes and demo output
