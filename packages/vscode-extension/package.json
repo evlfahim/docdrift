@@ -7,7 +7,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.test.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "vscode:prepublish": "npm run build"
   },
   "dependencies": {
     "@docdrift/core": "0.1.0"
@@ -17,5 +18,26 @@
     "@types/vscode": "^1.95.0",
     "typescript": "^5.6.3",
     "vitest": "^2.1.8"
+  },
+  "publisher": "docdrift",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "docdrift.check",
+        "title": "DocDrift: Check docs"
+      }
+    ],
+    "languages": []
   }
 }

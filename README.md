@@ -82,3 +82,17 @@ docdrift check [--root <dir>] [--json]
 docdrift --version
 docdrift --help
 ```
+
+## VS Code extension
+
+`packages/vscode-extension` (`docdrift-vscode`) wraps the same `@docdrift/core` engine. It activates on startup, runs `check()` against the workspace root, and surfaces findings in the Problems panel (gutter marks included), with hover details and quick fixes (`docdrift-ignore:<rule>` marker). Run `DocDrift: Check docs` from the Command Palette or save a file to refresh.
+
+Build and test:
+
+```sh
+cd packages/vscode-extension
+npm run build
+npm test
+```
+
+To try it locally, open the repo in VS Code and press `F5` (or install the built extension). The extension is plain TypeScript with no runtime dependencies beyond `@docdrift/core`; the same engine powers the CLI and GitHub Action.
