@@ -35,7 +35,7 @@ VS Code extension (TypeScript) that imports the shared engine package and render
 - [x] 2. Implement core parsers: Markdown fences, headings, links, env vars, package.json scripts, .env.example, source env usage
 - [x] 3. Implement signature/docstring analyzer for JS/TS (and Python docstrings) comparing @param/@returns to actual signatures
 - [x] 4. Implement CLI-help and OpenAPI checks with outputFile fixtures for locked-down CI
-- [ ] 5. Implement structural i18n sync check comparing translated docs to source structure
+- [x] 5. Implement structural i18n sync check comparing translated docs to source structure
 - [ ] 6. Add ignore markers, config file (docdrift.config.json), JSON reporter and exit codes
 - [ ] 7. Write vitest tests covering each check plus the demo fixture (clean and drifted)
 - [ ] 8. Build CLI (`docdrift check`) with human and JSON output and wire a GitHub Action
