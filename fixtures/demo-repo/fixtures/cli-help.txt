@@ -1,0 +1,6 @@
+Usage: demo [options]
+
+Options:
+  --verbose   Enable verbose output
+  --output    Output file
+  -h, --help  Show help

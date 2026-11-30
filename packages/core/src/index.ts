@@ -19,4 +19,5 @@ export function check(_options: CheckOptions): CheckResult {
 }
 
 export * from './parsers/index.js';
+export * from './checks/index.js';
 export * from './signatures.js';
