@@ -79,9 +79,14 @@ Exit codes: `0` = no errors, `1` = errors found, `2` = usage/config error.
 
 ```sh
 docdrift check [--root <dir>] [--json]
+docdrift serve [--root <dir>] [--port <n>]   # local web dashboard
 docdrift --version
 docdrift --help
 ```
+
+### Web dashboard
+
+`docdrift serve` starts a zero-dependency local server (default `127.0.0.1:4173`) that renders a static HTML dashboard (summary cards, findings by rule, full findings table) plus a JSON report at `/report.json` and a `/health` probe. Open `http://127.0.0.1:4173/` in a browser.
 
 ## VS Code extension
 
